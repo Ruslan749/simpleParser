@@ -1,0 +1,54 @@
+{
+    // АВТОФОРМАТИРОВАНИЕ
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false,
+    
+    // C++ НАСТРОЙКИ
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.tabSize": 3,
+        "editor.insertSpaces": true
+    },
+    
+    // НАСТРОЙКИ СТИЛЯ - ФИГУРНЫЕ СКОБКИ НА ТОЙ ЖЕ СТРОКЕ
+    "C_Cpp.formatting": "vcFormat",
+    
+    // ОТКРЫВАЮЩИЕ СКОБКИ НА ТОЙ ЖЕ СТРОКЕ
+    "C_Cpp.vcFormat.newLine.beforeOpenBrace.function": "sameLine",        // функции
+    "C_Cpp.vcFormat.newLine.beforeOpenBrace.block": "sameLine",           // блоки кода
+    "C_Cpp.vcFormat.newLine.beforeOpenBrace.type": "sameLine",            // классы/структуры
+    "C_Cpp.vcFormat.newLine.beforeOpenBrace.namespace": "sameLine",       // пространства имен
+    "C_Cpp.vcFormat.newLine.beforeOpenBrace.lambda": "sameLine",          // лямбды
+    
+    // УСЛОВНЫЕ ОПЕРАТОРЫ - скобка на той же строке
+    "C_Cpp.vcFormat.newLine.beforeOpenBrace.conditional": "sameLine",     // if/else
+    "C_Cpp.vcFormat.newLine.beforeOpenBrace.loop": "sameLine",            // for/while
+    
+    // ПРОБЕЛЫ
+    "C_Cpp.vcFormat.space.beforeFunctionOpenParen": false,                // функция()
+    "C_Cpp.vcFormat.space.beforeLambdaOpenParen": false,                  // []()
+    "C_Cpp.vcFormat.space.beforeOpenBrace": false,                         // пробел перед {
+    
+    // ОТСТУПЫ
+    "C_Cpp.vcFormat.indent.braces": true,
+    "C_Cpp.vcFormat.indent.caseLabels": true,
+    "C_Cpp.vcFormat.indent.caseContents": true,
+    "C_Cpp.vcFormat.indent.accessSpecifiers": true,
+    "C_Cpp.vcFormat.indent.namespaceContents": true,
+    "C_Cpp.vcFormat.indent.classContents": true,
+    
+    // ПЕРЕНОС СТРОК
+    "C_Cpp.vcFormat.newLine.beforeElse": false,
+    "C_Cpp.vcFormat.newLine.beforeCatch": false,
+    "C_Cpp.vcFormat.newLine.beforeWhileInDoWhile": false,
+    
+    // ФАЙЛОВЫЕ АССОЦИАЦИИ
+    "files.associations": {
+        "*.h": "cpp",
+        "*.hpp": "cpp",
+        "*.tpp": "cpp",
+        "*.ipp": "cpp",
+        "*.inl": "cpp"
+    }
+}

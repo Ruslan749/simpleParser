@@ -1,0 +1,326 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Tests",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/parser_test",
+            "args": [
+                "--gtest_color=yes",
+                "--gtest_filter=*",
+                "--gtest_repeat=1",
+                "--gtest_shuffle=false",
+                "--gtest_break_on_failure=false",
+                "--gtest_output=xml:${workspaceFolder}/build/test_results.xml"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "GTEST_COLOR",
+                    "value": "yes"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set disassembly flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Load .gdbinit if exists",
+                    "text": "source ${workspaceFolder}/.gdbinit",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake: build",
+            "postDebugTask": "post-debug-cleanup",
+            "logging": {
+                "moduleLoad": false,
+                "programOutput": true,
+                "engineLogging": false,
+                "trace": false,
+                "traceResponse": false
+            },
+            "visualizerFile": "${workspaceFolder}/.vscode/natvis/custom.natvis",
+            "showDisplayString": true,
+            "customLaunchSetupCommands": [
+                {
+                    "text": "handle SIGPIPE nostop pass"
+                },
+                {
+                    "text": "set follow-fork-mode child"
+                },
+                {
+                    "text": "set detach-on-fork off"
+                }
+            ],
+            "sourceFileMap": {
+                "/build": "${workspaceFolder}/build",
+                "/src": "${workspaceFolder}/src",
+                "/include": "${workspaceFolder}/include"
+            },
+            "symbolSearchPath": "${workspaceFolder}/build",
+            "additionalSOLibSearchPath": "${workspaceFolder}/build",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "internalConsoleOptions": "openOnSessionStart",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Debug Single Test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/parser_test",
+            "args": [
+                "--gtest_color=yes",
+                "--gtest_filter=${input:testName}",
+                "--gtest_also_run_disabled_tests"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake: build",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "Debug Demo Program",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/parser_demo",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Break on std::runtime_error",
+                    "text": "catch throw std::runtime_error",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake: build",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "Debug with Valgrind",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/usr/bin/valgrind",
+            "args": [
+                "--leak-check=full",
+                "--show-leak-kinds=all",
+                "--track-origins=yes",
+                "--verbose",
+                "--error-exitcode=1",
+                "${workspaceFolder}/build/parser_test",
+                "--gtest_color=yes"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [],
+            "preLaunchTask": "cmake: build",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "Debug Memory Issues",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/parser_test",
+            "args": [
+                "--gtest_color=yes",
+                "--gtest_filter=*Memory*:*Leak*"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "MALLOC_CHECK_",
+                    "value": "3"
+                },
+                {
+                    "name": "ASAN_OPTIONS",
+                    "value": "detect_leaks=1:halt_on_error=1"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable AddressSanitizer",
+                    "text": "set environment ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Break on sanitizer errors",
+                    "text": "break __asan_on_error",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake: build with sanitizers",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "Debug with Core Dump",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/parser_test",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "ULIMIT_CORE",
+                    "value": "unlimited"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Load core dump if exists",
+                    "text": "core-file ${workspaceFolder}/core",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake: build",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "Debug Benchmark",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/parser_benchmark",
+            "args": [
+                "--benchmark_min_time=0.1",
+                "--benchmark_repetitions=3",
+                "--benchmark_report_aggregates_only=true"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake: build",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "Debug with Custom Breakpoints",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/parser_test",
+            "args": [
+                "--gtest_color=yes"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Break on SimpleParser::push",
+                    "text": "break SimpleParser::push",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Break on SimpleParser::createPacket",
+                    "text": "break SimpleParser::createPacket",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Break on Packet::calculateCRC",
+                    "text": "break Packet::calculateCRC",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set watch on parser buffer",
+                    "text": "watch parser.buffer_",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake: build",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "Debug with Reverse Debugging",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/parser_test",
+            "args": [
+                "--gtest_color=yes",
+                "--gtest_filter=SimpleParserTest.ParseMinimalPacket"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Enable reverse debugging",
+                    "text": "set record full insn-number-max unlimited",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Start recording",
+                    "text": "record full",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake: build",
+            "miDebuggerPath": "/usr/bin/gdb"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "testName",
+            "type": "promptString",
+            "description": "Enter test name (e.g., SimpleParserTest.ParseMinimalPacket)",
+            "default": "SimpleParserTest.*"
+        }
+    ]
+}
